@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriLink — Farm Fresh, Fair Price</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-agri sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Agri<span>Link</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" style="color:#fff;border-color:rgba(255,255,255,0.3)">
+        <i class="bi bi-list" style="font-size:24px;color:#fff"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto ms-4">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="#agri-news">News</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+        <div class="d-flex gap-2" id="nav-auth-buttons">
+          <a href="login.html" class="nav-link btn-login">Login</a>
+          <a href="register.html" class="nav-link btn-register-nav">Register</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <h1>Farm Fresh, <span>Fair Price</span></h1>
+      <p>AgriLink connects farmers directly to wholesalers, retailers, and consumers — eliminating unnecessary middlemen and ensuring transparency across Bangladesh's agricultural supply chain.</p>
+      <div class="d-flex gap-3 justify-content-center flex-wrap">
+        <a href="products.html" class="btn-agri btn-agri-primary">Browse Products</a>
+        <a href="register.html" class="btn-agri btn-agri-outline">Get Started</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="py-5" id="about">
+    <div class="container">
+      <h2 class="section-title">Why AgriLink?</h2>
+      <p class="section-subtitle">A smarter way to connect Bangladesh's agricultural supply chain</p>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="feature-card">
+            <div class="icon-circle">🌾</div>
+            <h5>Direct Farm Access</h5>
+            <p>Buy directly from farmers — no middlemen, no extra charges</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="feature-card">
+            <div class="icon-circle">📊</div>
+            <h5>Demand Insights</h5>
+            <p>Real-time market demand data helps farmers grow what sells</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="feature-card">
+            <div class="icon-circle">💰</div>
+            <h5>Fair Pricing</h5>
+            <p>Transparent prices across the entire supply chain</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="feature-card">
+            <div class="icon-circle">👨‍🌾</div>
+            <h5>Krishi Officer Support</h5>
+            <p>Agricultural experts guide farmers with crop planning</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="py-5 bg-white">
+    <div class="container">
+      <h2 class="section-title">How It Works</h2>
+      <p class="section-subtitle">Simple steps to connect the agricultural supply chain</p>
+      <div class="row g-4">
+        <div class="col-md-4 text-center">
+          <div style="width:70px;height:70px;border-radius:50%;background:var(--primary-lighter);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:30px">1️⃣</div>
+          <h5>Register & Choose Role</h5>
+          <p class="text-muted" style="font-size:14px">Sign up as Farmer, Wholesaler, Retailer, Consumer or Krishi Officer</p>
+        </div>
+        <div class="col-md-4 text-center">
+          <div style="width:70px;height:70px;border-radius:50%;background:var(--secondary-lighter);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:30px">2️⃣</div>
+          <h5>Connect & Trade</h5>
+          <p class="text-muted" style="font-size:14px">List products, place orders, and track the supply chain in real-time</p>
+        </div>
+        <div class="col-md-4 text-center">
+          <div style="width:70px;height:70px;border-radius:50%;background:var(--accent-lighter);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:30px">3️⃣</div>
+          <h5>Fair Price for All</h5>
+          <p class="text-muted" style="font-size:14px">Transparent pricing ensures fair returns for farmers and best deals for buyers</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Preview -->
+  <section class="py-5" id="products-preview">
+    <div class="container">
+      <h2 class="section-title">Fresh From The Farm</h2>
+      <p class="section-subtitle">Browse agricultural products from verified farmers across Bangladesh</p>
+      <div class="search-box">
+        <input type="text" placeholder="Search products... (e.g., Rice, Potato, Mango)" id="homeSearchInput">
+        <button onclick="searchProducts()"><i class="bi bi-search"></i> Search</button>
+      </div>
+      <div class="category-tabs">
+        <span class="category-tab active" onclick="filterCategory(this, 'all')">All</span>
+        <span class="category-tab" onclick="filterCategory(this, 'grains')">Grains</span>
+        <span class="category-tab" onclick="filterCategory(this, 'vegetables')">Vegetables</span>
+        <span class="category-tab" onclick="filterCategory(this, 'fruits')">Fruits</span>
+        <span class="category-tab" onclick="filterCategory(this, 'spices')">Spices</span>
+        <span class="category-tab" onclick="filterCategory(this, 'fish')">Fish</span>
+        <span class="category-tab" onclick="filterCategory(this, 'dairy')">Dairy</span>
+      </div>
+      <div class="row g-4" id="productsGrid">
+        <!-- Products loaded by JS -->
+      </div>
+      <div class="text-center mt-4">
+        <a href="products.html" class="btn-agri btn-agri-green">View All Products <i class="bi bi-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Agricultural News & Seasonal Info (SRS 4.1.5) -->
+  <section class="py-5 bg-white" id="agri-news">
+    <div class="container">
+      <h2 class="section-title">Agricultural News</h2>
+      <p class="section-subtitle">Latest agricultural updates, seasonal information, and market insights</p>
+      <div class="row g-4" id="newsGrid">
+        <!-- News loaded by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="py-5 bg-white">
+    <div class="container">
+      <div class="row text-center g-4">
+        <div class="col-6 col-md-3">
+          <h2 style="font-weight:800;color:var(--primary)">500+</h2>
+          <p class="text-muted mb-0">Registered Farmers</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <h2 style="font-weight:800;color:var(--secondary)">1200+</h2>
+          <p class="text-muted mb-0">Products Listed</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <h2 style="font-weight:800;color:var(--accent)">3000+</h2>
+          <p class="text-muted mb-0">Orders Completed</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <h2 style="font-weight:800;color:var(--success)">64</h2>
+          <p class="text-muted mb-0">Districts Covered</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="brand-text">Agri<span>Link</span></div>
+          <p>An intelligent internet-based supply chain management system connecting Bangladesh's agricultural ecosystem — from farm to consumer.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h5>Quick Links</h5>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h5>For Users</h5>
+          <ul class="footer-links">
+            <li><a href="register.html">Farmer Portal</a></li>
+            <li><a href="register.html">Wholesaler Portal</a></li>
+            <li><a href="register.html">Retailer Portal</a></li>
+            <li><a href="register.html">Consumer Portal</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h5>Support</h5>
+          <ul class="footer-links">
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 AgriLink. All rights reserved. | CSE309 Web Application Project
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    loadHomeProducts();
+  </script>
+</body>
+</html>

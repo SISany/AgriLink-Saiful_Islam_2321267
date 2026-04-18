@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Detail — AgriLink</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-agri sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Agri<span>Link</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" style="color:#fff;border-color:rgba(255,255,255,0.3)">
+        <i class="bi bi-list" style="font-size:24px;color:#fff"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto ms-4">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="d-flex gap-2" id="nav-auth-buttons">
+          <a href="login.html" class="nav-link btn-login">Login</a>
+          <a href="register.html" class="nav-link btn-register-nav">Register</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <section class="py-5">
+    <div class="container">
+      <nav aria-label="breadcrumb" style="margin-bottom:20px">
+        <ol class="breadcrumb" style="font-size:13px">
+          <li class="breadcrumb-item"><a href="index.html" style="color:var(--primary);text-decoration:none">Home</a></li>
+          <li class="breadcrumb-item"><a href="products.html" style="color:var(--primary);text-decoration:none">Products</a></li>
+          <li class="breadcrumb-item active" id="breadcrumbProduct">Product</li>
+        </ol>
+      </nav>
+
+      <div class="product-detail-container">
+        <div class="row g-4">
+          <div class="col-md-5">
+            <div class="product-image-large" id="productImage">
+              <i class="bi bi-image" style="font-size:100px;color:#ccc"></i>
+            </div>
+          </div>
+          <div class="col-md-7">
+            <span class="badge-category" id="productCategory">Category</span>
+            <h2 style="font-weight:700;margin:10px 0 5px" id="productName">Product Name</h2>
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span style="font-size:14px;color:#666"><i class="bi bi-geo-alt"></i> <span id="productLocation">Location</span></span>
+              <span style="font-size:14px;color:#666"><i class="bi bi-person"></i> <span id="productFarmer">Farmer Name</span></span>
+            </div>
+            <div class="price-tag" id="productPrice">৳0/kg</div>
+            <p style="color:#555;font-size:14px;line-height:1.7;margin:15px 0" id="productDesc">Product description will appear here.</p>
+
+            <div class="product-meta">
+              <div class="row g-3">
+                <div class="col-6">
+                  <div style="padding:10px;background:#f8f9fa;border-radius:8px">
+                    <small class="text-muted">Available Stock</small>
+                    <p style="font-weight:600;margin:0" id="productStock">0 kg</p>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div style="padding:10px;background:#f8f9fa;border-radius:8px">
+                    <small class="text-muted">Harvest Date</small>
+                    <p style="font-weight:600;margin:0" id="productHarvest">-</p>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div style="padding:10px;background:#f8f9fa;border-radius:8px">
+                    <small class="text-muted">Minimum Order</small>
+                    <p style="font-weight:600;margin:0" id="productMinOrder">1 kg</p>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div style="padding:10px;background:#f8f9fa;border-radius:8px">
+                    <small class="text-muted">Quality Grade</small>
+                    <p style="font-weight:600;margin:0" id="productGrade">A</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="order-section mt-4">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <label style="font-weight:600;font-size:14px">Quantity (kg):</label>
+                <div class="qty-control">
+                  <button onclick="changeQty(-1)">-</button>
+                  <input type="number" id="orderQty" value="1" min="1" oninput="if(window._currentProduct) updateTotalPrice(window._currentProduct.price)" style="width:60px;text-align:center;border:1px solid #ddd;border-radius:6px;padding:6px">
+                  <button onclick="changeQty(1)">+</button>
+                </div>
+                <span style="font-weight:600;color:var(--primary);font-size:18px" id="totalPrice">৳0</span>
+              </div>
+              <div class="d-flex gap-2">
+                <button class="btn-agri btn-agri-primary" onclick="placeOrder()"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+                <button class="btn-agri btn-agri-green" onclick="buyNow()"><i class="bi bi-bag"></i> Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Farmer Info -->
+      <div class="card mt-4" style="border:none;box-shadow:0 2px 8px rgba(0,0,0,0.06)">
+        <div class="card-body">
+          <h5 style="font-weight:600;margin-bottom:15px"><i class="bi bi-person-badge"></i> Farmer Information</h5>
+          <div class="row">
+            <div class="col-md-4">
+              <p style="font-size:14px"><strong>Name:</strong> <span id="farmerDetailName">-</span></p>
+              <p style="font-size:14px"><strong>Location:</strong> <span id="farmerDetailLocation">-</span></p>
+            </div>
+            <div class="col-md-4">
+              <p style="font-size:14px"><strong>Farm Size:</strong> <span id="farmerDetailFarm">-</span></p>
+              <p style="font-size:14px"><strong>Primary Crops:</strong> <span id="farmerDetailCrops">-</span></p>
+            </div>
+            <div class="col-md-4">
+              <p style="font-size:14px"><strong>Member Since:</strong> <span id="farmerDetailJoined">-</span></p>
+              <p style="font-size:14px"><strong>Rating:</strong> <span id="farmerDetailRating">-</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Related Products -->
+      <div class="mt-5">
+        <h4 style="font-weight:700;margin-bottom:20px">Related Products</h4>
+        <div class="row g-4" id="relatedProducts"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top:0;padding-top:0;border:none">
+        © 2026 AgriLink. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    loadProductDetail();
+  </script>
+</body>
+</html>

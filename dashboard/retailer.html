@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Retailer Dashboard — AgriLink</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">Agri<span>Link</span></div>
+      <div class="sidebar-user">
+        <div class="avatar"><i class="bi bi-person-circle" style="font-size:36px"></i></div>
+        <div class="user-info">
+          <h6 id="sidebarUserName">Retailer Name</h6>
+          <span class="badge bg-info text-dark">Retailer</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-section="overview"><i class="bi bi-grid"></i> Overview</a>
+        <a href="#" class="nav-item" data-section="wholesalerstock"><i class="bi bi-box-seam"></i> Wholesaler Stock</a>
+        <a href="#" class="nav-item" data-section="purchases"><i class="bi bi-cart"></i> My Purchases</a>
+        <a href="#" class="nav-item" data-section="salesdata"><i class="bi bi-graph-up"></i> Sales Data Upload</a>
+        <a href="#" class="nav-item" data-section="pricecompare"><i class="bi bi-tags"></i> Price Comparison</a>
+        <a href="#" class="nav-item" data-section="notifications"><i class="bi bi-bell"></i> Notifications</a>
+        <a href="#" class="nav-item" data-section="profile"><i class="bi bi-person"></i> Profile</a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="#" onclick="handleLogout()"><i class="bi bi-box-arrow-left"></i> Logout</a>
+      </div>
+    </aside>
+
+    <main class="dashboard-main">
+      <div class="topbar">
+        <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="bi bi-list"></i></button>
+        <h5 class="mb-0">Retailer Dashboard</h5>
+        <div class="topbar-right">
+          <div class="notification-bell" onclick="showSection('notifications')"><i class="bi bi-bell"></i><span class="badge-dot"></span></div>
+          <span style="font-size:14px" id="topbarUserName">Retailer</span>
+        </div>
+      </div>
+
+      <div class="dashboard-content">
+        <!-- Overview -->
+        <div class="dashboard-section active" id="section-overview">
+          <h4 style="font-weight:700;margin-bottom:20px">Overview</h4>
+          <div class="row g-4 mb-4">
+            <div class="col-md-3 col-6"><div class="stat-card green"><div class="icon"><i class="bi bi-shop"></i></div><div class="value">42</div><div class="label">Products in Shop</div></div></div>
+            <div class="col-md-3 col-6"><div class="stat-card orange"><div class="icon"><i class="bi bi-receipt"></i></div><div class="value">156</div><div class="label">Total Sales</div></div></div>
+            <div class="col-md-3 col-6"><div class="stat-card blue"><div class="icon"><i class="bi bi-currency-exchange"></i></div><div class="value">৳1.2L</div><div class="label">Revenue</div></div></div>
+            <div class="col-md-3 col-6"><div class="stat-card purple"><div class="icon"><i class="bi bi-people"></i></div><div class="value">8</div><div class="label">Wholesaler Contacts</div></div></div>
+          </div>
+
+          <div class="card" style="border:none;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:20px">
+            <div class="card-header bg-white"><h6 class="mb-0" style="font-weight:600">Recent Purchases from Wholesalers</h6></div>
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-hover table-dashboard mb-0">
+                  <thead><tr><th>ID</th><th>Product</th><th>Wholesaler</th><th>Qty</th><th>Cost</th><th>Status</th></tr></thead>
+                  <tbody>
+                    <tr><td>#RPR-201</td><td>Aman Rice</td><td>Rahim Trading</td><td>100 kg</td><td>৳3,800</td><td><span class="badge-status delivered">Received</span></td></tr>
+                    <tr><td>#RPR-202</td><td>Onion</td><td>Rahim Trading</td><td>50 kg</td><td>৳4,250</td><td><span class="badge-status processing">In Transit</span></td></tr>
+                    <tr><td>#RPR-203</td><td>Potato</td><td>Dhaka Wholesale</td><td>80 kg</td><td>৳2,240</td><td><span class="badge-status confirmed">Confirmed</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Wholesaler Stock -->
+        <div class="dashboard-section" id="section-wholesalerstock">
+          <h4 style="font-weight:700;margin-bottom:20px">Available Stock from Wholesalers</h4>
+          <div class="table-responsive">
+            <table class="table table-hover table-dashboard">
+              <thead><tr><th>Product</th><th>Wholesaler</th><th>Available</th><th>Price/kg</th><th>Location</th><th>Action</th></tr></thead>
+              <tbody>
+                <tr><td>Aman Rice</td><td>Rahim Trading</td><td>800 kg</td><td>৳38</td><td>Dhaka</td><td><button class="btn btn-sm btn-success" onclick="buyFromWholesaler(this)">Buy</button></td></tr>
+                <tr><td>Wheat</td><td>Rahim Trading</td><td>400 kg</td><td>৳45</td><td>Dhaka</td><td><button class="btn btn-sm btn-success" onclick="buyFromWholesaler(this)">Buy</button></td></tr>
+                <tr><td>Onion</td><td>Dhaka Wholesale</td><td>300 kg</td><td>৳82</td><td>Dhaka</td><td><button class="btn btn-sm btn-success" onclick="buyFromWholesaler(this)">Buy</button></td></tr>
+                <tr><td>Potato</td><td>Dhaka Wholesale</td><td>500 kg</td><td>৳28</td><td>Dhaka</td><td><button class="btn btn-sm btn-success" onclick="buyFromWholesaler(this)">Buy</button></td></tr>
+                <tr><td>Mango</td><td>Rajshahi Traders</td><td>200 kg</td><td>৳135</td><td>Rajshahi</td><td><button class="btn btn-sm btn-success" onclick="buyFromWholesaler(this)">Buy</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Purchases -->
+        <div class="dashboard-section" id="section-purchases">
+          <h4 style="font-weight:700;margin-bottom:20px">Purchase History</h4>
+          <div class="table-responsive">
+            <table class="table table-hover table-dashboard">
+              <thead><tr><th>ID</th><th>Product</th><th>Wholesaler</th><th>Qty</th><th>Cost</th><th>Date</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>#RPR-201</td><td>Aman Rice</td><td>Rahim Trading</td><td>100 kg</td><td>৳3,800</td><td>Jan 20</td><td><span class="badge-status delivered">Received</span></td></tr>
+                <tr><td>#RPR-202</td><td>Onion</td><td>Rahim Trading</td><td>50 kg</td><td>৳4,250</td><td>Jan 22</td><td><span class="badge-status processing">In Transit</span></td></tr>
+                <tr><td>#RPR-203</td><td>Potato</td><td>Dhaka Wholesale</td><td>80 kg</td><td>৳2,240</td><td>Jan 24</td><td><span class="badge-status confirmed">Confirmed</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Sales Data Upload -->
+        <div class="dashboard-section" id="section-salesdata">
+          <h4 style="font-weight:700;margin-bottom:20px">Upload Sales Data</h4>
+          <div class="card" style="border:none;box-shadow:0 2px 8px rgba(0,0,0,0.06)">
+            <div class="card-body">
+              <p style="font-size:14px;color:#666;margin-bottom:20px">Upload your daily/weekly sales data to help improve demand forecasting across the supply chain.</p>
+              <form>
+                <div class="row g-3">
+                  <div class="col-md-4 form-group">
+                    <label class="form-label">Product</label>
+                    <select class="form-select">
+                      <option>Aman Rice</option><option>Onion</option><option>Potato</option><option>Wheat</option>
+                    </select>
+                  </div>
+                  <div class="col-md-4 form-group">
+                    <label class="form-label">Quantity Sold (kg)</label>
+                    <input type="number" class="form-control" placeholder="0">
+                  </div>
+                  <div class="col-md-4 form-group">
+                    <label class="form-label">Selling Price (৳/kg)</label>
+                    <input type="number" class="form-control" placeholder="0">
+                  </div>
+                  <div class="col-md-4 form-group">
+                    <label class="form-label">Sale Date</label>
+                    <input type="date" class="form-control">
+                  </div>
+                  <div class="col-md-8 form-group">
+                    <label class="form-label">Notes</label>
+                    <input type="text" class="form-control" placeholder="Any notes about the sale...">
+                  </div>
+                </div>
+                <button class="btn-agri btn-agri-primary mt-3" onclick="submitSalesData(this); return false;">Submit Sales Data</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Price Comparison -->
+        <div class="dashboard-section" id="section-pricecompare">
+          <h4 style="font-weight:700;margin-bottom:20px">Price Comparison</h4>
+          <div class="table-responsive">
+            <table class="table table-hover table-dashboard">
+              <thead><tr><th>Product</th><th>Farm Price</th><th>Wholesale Price</th><th>Retail Price</th><th>Your Price</th><th>Margin</th></tr></thead>
+              <tbody>
+                <tr><td>Aman Rice</td><td>৳30/kg</td><td>৳38/kg</td><td>৳45/kg</td><td>৳44/kg</td><td style="color:green">15.8%</td></tr>
+                <tr><td>Onion</td><td>৳70/kg</td><td>৳85/kg</td><td>৳100/kg</td><td>৳95/kg</td><td style="color:green">11.8%</td></tr>
+                <tr><td>Potato</td><td>৳25/kg</td><td>৳28/kg</td><td>৳35/kg</td><td>৳33/kg</td><td style="color:green">17.9%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Notifications -->
+        <div class="dashboard-section" id="section-notifications">
+          <h4 style="font-weight:700;margin-bottom:20px">Notifications</h4>
+          <div class="notification-item unread">
+            <div class="noti-icon bg-success"><i class="bi bi-truck"></i></div>
+            <div class="noti-content"><p><strong>Delivery Arriving:</strong> Order #RPR-202 will arrive tomorrow.</p><small>5 hours ago</small></div>
+          </div>
+          <div class="notification-item">
+            <div class="noti-icon bg-warning"><i class="bi bi-exclamation-triangle"></i></div>
+            <div class="noti-content"><p><strong>Low Stock Alert:</strong> Your Onion stock is running low.</p><small>1 day ago</small></div>
+          </div>
+        </div>
+
+        <!-- Profile -->
+        <div class="dashboard-section" id="section-profile">
+          <h4 style="font-weight:700;margin-bottom:20px">My Profile</h4>
+          <div class="card" style="border:none;box-shadow:0 2px 8px rgba(0,0,0,0.06)">
+            <div class="card-body">
+              <form>
+                <div class="row g-3">
+                  <div class="col-md-6 form-group"><label class="form-label">Shop Name</label><input type="text" class="form-control" value="Dhaka Fresh Mart"></div>
+                  <div class="col-md-6 form-group"><label class="form-label">Owner Name</label><input type="text" class="form-control" value="Karim Uddin"></div>
+                  <div class="col-md-6 form-group"><label class="form-label">Email</label><input type="email" class="form-control" value="karim@freshmart.com"></div>
+                  <div class="col-md-6 form-group"><label class="form-label">Phone</label><input type="tel" class="form-control" value="01912345678"></div>
+                  <div class="col-md-6 form-group"><label class="form-label">District</label><input type="text" class="form-control" value="Dhaka"></div>
+                  <div class="col-md-6 form-group"><label class="form-label">Trade License</label><input type="text" class="form-control" value="TL-2024-00892"></div>
+                </div>
+                <button class="btn-agri btn-agri-primary mt-3" onclick="updateProfile(this); return false;">Update Profile</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/dashboard.js"></script>
+  <script>initDashboard('retailer');</script>
+</body>
+</html>

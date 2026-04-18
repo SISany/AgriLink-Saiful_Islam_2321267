@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer Dashboard — AgriLink</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">Agri<span>Link</span></div>
+      <div class="sidebar-user">
+        <div class="avatar"><i class="bi bi-person-circle" style="font-size:36px"></i></div>
+        <div class="user-info">
+          <h6 id="sidebarUserName">Farmer Name</h6>
+          <span class="badge bg-success">Farmer</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-section="overview"><i class="bi bi-grid"></i> Overview</a>
+        <a href="#" class="nav-item" data-section="products"><i class="bi bi-box-seam"></i> My Products</a>
+        <a href="#" class="nav-item" data-section="orders"><i class="bi bi-receipt"></i> Orders</a>
+        <a href="#" class="nav-item" data-section="cropplans"><i class="bi bi-calendar-event"></i> Crop Plans</a>
+        <a href="#" class="nav-item" data-section="instructions"><i class="bi bi-clipboard-check"></i> Krishi Instructions</a>
+        <a href="#" class="nav-item" data-section="lands"><i class="bi bi-map"></i> My Lands</a>
+        <a href="#" class="nav-item" data-section="demandtrends"><i class="bi bi-graph-up-arrow"></i> Demand Trends</a>
+        <a href="#" class="nav-item" data-section="notifications"><i class="bi bi-bell"></i> Notifications</a>
+        <a href="#" class="nav-item" data-section="profile"><i class="bi bi-person"></i> Profile</a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="#" onclick="handleLogout()"><i class="bi bi-box-arrow-left"></i> Logout</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+      <div class="topbar">
+        <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="bi bi-list"></i></button>
+        <h5 class="mb-0">Farmer Dashboard</h5>
+        <div class="topbar-right">
+          <div class="notification-bell" onclick="showSection('notifications')">
+            <i class="bi bi-bell"></i>
+            <span class="badge-dot"></span>
+          </div>
+          <span style="font-size:14px" id="topbarUserName">Farmer</span>
+        </div>
+      </div>
+
+      <div class="dashboard-content">
+        <!-- Overview Section -->
+        <div class="dashboard-section active" id="section-overview">
+          <h4 style="font-weight:700;margin-bottom:20px">Overview</h4>
+          <div class="row g-4 mb-4">
+            <div class="col-md-3 col-6">
+              <div class="stat-card green">
+                <div class="icon"><i class="bi bi-box-seam"></i></div>
+                <div class="value">12</div>
+                <div class="label">Total Products</div>
+              </div>
+            </div>
+            <div class="col-md-3 col-6">
+              <div class="stat-card orange">
+                <div class="icon"><i class="bi bi-receipt"></i></div>
+                <div class="value">28</div>
+                <div class="label">Total Orders</div>
+              </div>
+            </div>
+            <div class="col-md-3 col-6">
+              <div class="stat-card blue">
+                <div class="icon"><i class="bi bi-currency-exchange"></i></div>
+                <div class="value">৳45,200</div>
+                <div class="label">Total Earnings</div>
+              </div>
+            </div>
+            <div class="col-md-3 col-6">
+              <div class="stat-card purple">
+                <div class="icon"><i class="bi bi-calendar-event"></i></div>
+                <div class="value">3</div>
+                <div class="label">Active Crop Plans</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Orders -->
+          <div class="card" style="border:none;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:20px">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+              <h6 class="mb-0" style="font-weight:600">Recent Orders</h6>
+              <a href="#" onclick="showSection('orders')" style="font-size:13px;color:var(--primary);text-decoration:none">View All →</a>
+            </div>
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-hover table-dashboard mb-0">
+                  <thead>
+                    <tr><th>Order ID</th><th>Product</th><th>Buyer</th><th>Quantity</th><th>Amount</th><th>Status</th></tr>
+                  </thead>
+                  <tbody id="recentOrdersTable">
+                    <tr><td>#ORD-1001</td><td>Aman Rice</td><td>Rahim Traders</td><td>500 kg</td><td>৳15,000</td><td><span class="badge-status delivered">Delivered</span></td></tr>
+                    <tr><td>#ORD-1002</td><td>Red Potato</td><td>Dhaka Mart</td><td>200 kg</td><td>৳6,000</td><td><span class="badge-status processing">Processing</span></td></tr>
+                    <tr><td>#ORD-1003</td><td>Onion</td><td>Karim Consumer</td><td>50 kg</td><td>৳3,500</td><td><span class="badge-status pending">Pending</span></td></tr>
+                    <tr><td>#ORD-1004</td><td>Mango (Himsagar)</td><td>Fresh Foods Ltd</td><td>100 kg</td><td>৳12,000</td><td><span class="badge-status confirmed">Confirmed</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Krishi Instructions -->
+          <div class="card" style="border:none;box-shadow:0 2px 8px rgba(0,0,0,0.06)">
+            <div class="card-header bg-white">
+              <h6 class="mb-0" style="font-weight:600">Latest Krishi Instructions</h6>
+            </div>
+            <div class="card-body">
+              <div class="instruction-card">
+                <div class="d-flex justify-content-between">
+                  <h6 style="font-weight:600;font-size:14px">Rice Pest Control Advisory</h6>
+                  <span style="font-size:12px;color:#999">2 days ago</span>
+                </div>
+                <p style="font-size:13px;color:#555;margin:5px 0">Apply Neem-based pesticide for BPH (Brown Plant Hopper) control. Spray in the evening hours for maximum effectiveness.</p>
+                <span style="font-size:12px;color:var(--primary)"><i class="bi bi-person"></i> Officer: Abdul Karim</span>
+              </div>
+              <div class="instruction-card">
+                <div class="d-flex justify-content-between">
+                  <h6 style="font-weight:600;font-size:14px">Soil Testing Recommendation</h6>
+                  <span style="font-size:12px;color:#999">5 days ago</span>
+                </div>
+                <p style="font-size:13px;color:#555;margin:5px 0">Your land in Bogra zone shows low potassium. Apply MOP fertilizer at 50kg/acre before next planting season.</p>
+                <span style="font-size:12px;color:var(--primary)"><i class="bi bi-person"></i> Officer: Fatema Begum</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Products Section -->
+        <div class="dashboard-section" id="section-products">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 style="font-weight:700;margin:0">My Products</h4>
+            <button class="btn-agri btn-agri-primary btn-sm" onclick="showAddProductModal()"><i class="bi bi-plus"></i> Add Product</button>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover table-dashboard">
+              <thead>
+                <tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Action</th></tr>
+              </thead>
+              <tbody id="myProductsTable">
+                <tr><td>Aman Rice</td><td>Grains</td><td>৳30/kg</td><td>500 kg</td><td><span class="badge-status delivered">Active</span></td><td><button class="btn btn-sm btn-outline-primary me-1" onclick="editProduct(this)">Edit</button><button class="btn btn-sm btn-outline-danger" onclick="deleteProduct(this)">Delete</button></td></tr>
+                <tr><td>Red Potato</td><td>Vegetables</td><td>৳25/kg</td><td>300 kg</td><td><span class="badge-status delivered">Active</span></td><td><button class="btn btn-sm btn-outline-primary me-1" onclick="editProduct(this)">Edit</button><button class="btn btn-sm btn-outline-danger" onclick="deleteProduct(this)">Delete</button></td></tr>
+                <tr><td>Onion</td><td>Vegetables</td><td>৳70/kg</td><td>150 kg</td><td><span class="badge-status delivered">Active</span></td><td><button class="btn btn-sm btn-outline-primary me-1" onclick="editProduct(this)">Edit</button><button class="btn btn-sm btn-outline-danger" onclick="deleteProduct(this)">Delete</button></td></tr>
+                <tr><td>Mango (Himsagar)</td><td>Fruits</td><td>৳120/kg</td><td>0 kg</td><td><span class="badge-status pending">Out of Stock</span></td><td><button class="btn btn-sm btn-outline-primary me-1" onclick="editProduct(this)">Edit</button><button class="btn btn-sm btn-outline-danger" onclick="deleteProduct(this)">Delete</button></td></tr>
+                <tr><td>Turmeric</td><td>Spices</td><td>৳200/kg</td><td>80 kg</td><td><span class="badge-status delivered">Active</span></td><td><button class="btn btn-sm btn-outline-primary me-1" onclick="editProduct(this)">Edit</button><button class="btn btn-sm btn-outline-danger" onclick="deleteProduct(this)">Delete</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Orders Section -->
+        <div class="dashboard-section" id="section-orders">
+          <h4 style="font-weight:700;margin-bottom:20px">All Orders</h4>
+          <div class="d-flex gap-2 mb-3 flex-wrap">
+            <button class="btn btn-sm btn-success" onclick="filterOrders('all', this)">All</button>
+            <button class="btn btn-sm btn-outline-warning" onclick="filterOrders('pending', this)">Pending</button>
+            <button class="btn btn-sm btn-outline-info" onclick="filterOrders('processing', this)">Processing</button>
+            <button class="btn btn-sm btn-outline-primary" onclick="filterOrders('confirmed', this)">Confirmed</button>
+            <button class="btn btn-sm btn-outline-success" onclick="filterOrders('delivered', this)">Delivered</button>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover table-dashboard">
+              <thead>
+                <tr><th>Order ID</th><th>Product</th><th>Buyer</th><th>Buyer Type</th><th>Qty</th><th>Amount</th><th>Date</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>#ORD-1001</td><td>Aman Rice</td><td>Rahim Traders</td><td>Wholesaler</td><td>500 kg</td><td>৳15,000</td><td>2026-01-15</td><td><span class="badge-status delivered">Delivered</span></td></tr>
+                <tr><td>#ORD-1002</td><td>Red Potato</td><td>Dhaka Mart</td><td>Retailer</td><td>200 kg</td><td>৳6,000</td><td>2026-01-18</td><td><span class="badge-status processing">Processing</span></td></tr>
+                <tr><td>#ORD-1003</td><td>Onion</td><td>Karim Consumer</td><td>Consumer</td><td>50 kg</td><td>৳3,500</td><td>2026-01-20</td><td><span class="badge-status pending">Pending</span></td></tr>
+                <tr><td>#ORD-1004</td><td>Mango (Himsagar)</td><td>Fresh Foods Ltd</td><td>Wholesaler</td><td>100 kg</td><td>৳12,000</td><td>2026-01-22</td><td><span class="badge-status confirmed">Confirmed</span></td></tr>
+                <tr><td>#ORD-1005</td><td>Turmeric</td><td>Spice World</td><td>Wholesaler</td><td>80 kg</td><td>৳16,000</td><td>2026-01-25</td><td><span class="badge-status processing">Processing</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Crop Plans Section -->
+        <div class="dashboard-section" id="section-cropplans">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 style="font-weight:700;margin:0">Crop Plans</h4>
+            <button class="btn-agri btn-agri-primary btn-sm" data-bs-toggle="modal" data-bs-target="#newCropPlanModal"><i class="bi bi-plus"></i> New Plan</button>
+          </div>
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="crop-plan-card">
+                <div class="d-flex justify-content-between">
+                  <h6 style="font-weight:600">Boro Rice — Season 2026</h6>
+                  <span class="badge bg-success">Active</span>
+                </div>
+                <p style="font-size:13px;color:#666;margin:8px 0">Land: Plot A (2.5 acres), Bogura</p>
+                <div class="plan-timeline">
+                  <div class="d-flex justify-content-between" style="font-size:12px;color:#888">
+                    <span>Planting: Jan 15</span>
+                    <span>Harvest: May 20</span>
+                  </div>
+                  <div style="height:6px;background:#e0e0e0;border-radius:3px;margin-top:5px">
+                    <div style="height:100%;width:45%;background:var(--primary);border-radius:3px"></div>
+                  </div>
+                  <small style="color:var(--primary)">45% Complete</small>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="crop-plan-card">
+                <div class="d-flex justify-content-between">
+                  <h6 style="font-weight:600">Potato — Winter 2026</h6>
+                  <span class="badge bg-warning text-dark">Planned</span>
+                </div>
+                <p style="font-size:13px;color:#666;margin:8px 0">Land: Plot B (1.5 acres), Rangpur</p>
+                <div class="plan-timeline">
+                  <div class="d-flex justify-content-between" style="font-size:12px;color:#888">
+                    <span>Planting: Nov 01</span>
+                    <span>Harvest: Feb 15</span>
+                  </div>
+                  <div style="height:6px;background:#e0e0e0;border-radius:3px;margin-top:5px">
+                    <div style="height:100%;width:0%;background:var(--secondary);border-radius:3px"></div>
+                  </div>
+                  <small style="color:var(--secondary)">Not Started</small>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="crop-plan-card">
+                <div class="d-flex justify-content-between">
+                  <h6 style="font-weight:600">Mango — Summer 2026</h6>
+                  <span class="badge bg-success">Active</span>
+                </div>
+                <p style="font-size:13px;color:#666;margin:8px 0">Land: Plot C (3 acres), Rajshahi</p>
+                <div class="plan-timeline">
+                  <div class="d-flex justify-content-between" style="font-size:12px;color:#888">
+                    <span>Flowering: Feb</span>
+                    <span>Harvest: Jun</span>
+                  </div>
+                  <div style="height:6px;background:#e0e0e0;border-radius:3px;margin-top:5px">
+                    <div style="height:100%;width:70%;background:var(--primary);border-radius:3px"></div>
+                  </div>
+                  <small style="color:var(--primary)">70% Complete</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instructions Section -->
+        <div class="dashboard-section" id="section-instructions">
+          <h4 style="font-weight:700;margin-bottom:20px">Krishi Officer Instructions</h4>
+          <div class="instruction-card">
+            <div class="d-flex justify-content-between">
+              <h6 style="font-weight:600;font-size:14px">Rice Pest Control Advisory</h6>
+              <span style="font-size:12px;color:#999">Jan 25, 2026</span>
+            </div>
+            <p style="font-size:13px;color:#555;margin:5px 0">Apply Neem-based pesticide for BPH (Brown Plant Hopper) control. Spray in the evening hours for maximum effectiveness. Repeat application after 7 days if infestation persists.</p>
+            <span style="font-size:12px;color:var(--primary)"><i class="bi bi-person"></i> Officer: Abdul Karim | <i class="bi bi-geo-alt"></i> Bogura Zone</span>
+          </div>
+          <div class="instruction-card">
+            <div class="d-flex justify-content-between">
+              <h6 style="font-weight:600;font-size:14px">Soil Testing Recommendation</h6>
+              <span style="font-size:12px;color:#999">Jan 20, 2026</span>
+            </div>
+            <p style="font-size:13px;color:#555;margin:5px 0">Your land in Bogra zone shows low potassium levels. Apply MOP fertilizer at 50kg/acre before next planting season. Consider adding organic compost for better soil health.</p>
+            <span style="font-size:12px;color:var(--primary)"><i class="bi bi-person"></i> Officer: Fatema Begum | <i class="bi bi-geo-alt"></i> Bogura Zone</span>
+          </div>
+          <div class="instruction-card">
+            <div class="d-flex justify-content-between">
+              <h6 style="font-weight:600;font-size:14px">Weather Alert — Heavy Rain Expected</h6>
+              <span style="font-size:12px;color:#999">Jan 18, 2026</span>
+            </div>
+            <p style="font-size:13px;color:#555;margin:5px 0">Heavy rainfall expected in northern districts. Ensure proper drainage in paddy fields. Delay any planned fertilizer application by 3-4 days.</p>
+            <span style="font-size:12px;color:var(--primary)"><i class="bi bi-person"></i> Officer: Abdul Karim | <i class="bi bi-geo-alt"></i> Rajshahi Division</span>
+          </div>
+        </div>
+
+        <!-- Lands Section -->
+        <div class="dashboard-section" id="section-lands">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 style="font-weight:700;margin:0">My Lands</h4>
+            <button class="btn-agri btn-agri-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addLandModal"><i class="bi bi-plus"></i> Add Land</button>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover table-dashboard">
+              <thead>
+                <tr><th>Land Name</th><th>Location</th><th>Size</th><th>Soil Type</th><th>Current Crop</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Plot A</td><td>Bogura, Rajshahi</td><td>2.5 acres</td><td>Clay Loam</td><td>Boro Rice</td><td><span class="badge-status delivered">Cultivated</span></td></tr>
+                <tr><td>Plot B</td><td>Rangpur</td><td>1.5 acres</td><td>Sandy Loam</td><td>—</td><td><span class="badge-status pending">Fallow</span></td></tr>
+                <tr><td>Plot C</td><td>Rajshahi</td><td>3.0 acres</td><td>Alluvial</td><td>Mango</td><td><span class="badge-status delivered">Cultivated</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Market Demand Trends Section -->
+        <div class="dashboard-section" id="section-demandtrends">
+          <h4 style="font-weight:700;margin-bottom:20px">Market Demand Trends</h4>
+          <div class="card" style="border:none;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:20px">
+            <div class="card-header bg-white"><h6 class="mb-0" style="font-weight:600">Current Market Prices & Demand</h6></div>
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-hover table-dashboard mb-0">
+                  <thead>
+                    <tr><th>Product</th><th>Market Price (৳/kg)</th><th>Trend</th><th>Demand Level</th><th>Region</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Aman Rice</td><td>৳32</td><td><span style="color:#2E7D32"><i class="bi bi-arrow-up"></i> +8%</span></td><td><span class="badge bg-danger">High</span></td><td>Dhaka, Chittagong</td></tr>
+                    <tr><td>Red Potato</td><td>৳28</td><td><span style="color:#2E7D32"><i class="bi bi-arrow-up"></i> +5%</span></td><td><span class="badge bg-danger">High</span></td><td>Dhaka, Sylhet</td></tr>
+                    <tr><td>Onion</td><td>৳75</td><td><span style="color:#d32f2f"><i class="bi bi-arrow-down"></i> -3%</span></td><td><span class="badge bg-warning text-dark">Medium</span></td><td>All Regions</td></tr>
+                    <tr><td>Mango</td><td>৳130</td><td><span style="color:#2E7D32"><i class="bi bi-arrow-up"></i> +12%</span></td><td><span class="badge bg-danger">High</span></td><td>Rajshahi, Dhaka</td></tr>
+                    <tr><td>Turmeric</td><td>৳210</td><td><span style="color:#2E7D32"><i class="bi bi-arrow-up"></i> +3%</span></td><td><span class="badge bg-success">Stable</span></td><td>Chittagong</td></tr>
+                    <tr><td>Tomato</td><td>৳45</td><td><span style="color:#d32f2f"><i class="bi bi-arrow-down"></i> -10%</span></td><td><span class="badge bg-success">Low</span></td><td>Dhaka</td></tr>
+                    <tr><td>Hilsha Fish</td><td>৳900</td><td><span style="color:#2E7D32"><i class="bi bi-arrow-up"></i> +15%</span></td><td><span class="badge bg-danger">High</span></td><td>All Regions</td></tr>
+                    <tr><td>Milk</td><td>৳80</td><td><span style="color:#2E7D32"><i class="bi bi-arrow-up"></i> +2%</span></td><td><span class="badge bg-warning text-dark">Medium</span></td><td>Dhaka, Rajshahi</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="card" style="border:none;box-shadow:0 2px 8px rgba(0,0,0,0.06)">
+            <div class="card-header bg-white"><h6 class="mb-0" style="font-weight:600">Retailer Demand Reports</h6></div>
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-hover table-dashboard mb-0">
+                  <thead>
+                    <tr><th>Retailer</th><th>Product Needed</th><th>Quantity</th><th>Preferred Price</th><th>Urgency</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Dhaka Fresh Mart</td><td>Aman Rice</td><td>1000 kg</td><td>৳30/kg</td><td><span class="badge bg-danger">Urgent</span></td></tr>
+                    <tr><td>Green Grocers Ltd</td><td>Tomato</td><td>500 kg</td><td>৳40/kg</td><td><span class="badge bg-warning text-dark">Normal</span></td></tr>
+                    <tr><td>Sylhet Bazaar</td><td>Potato</td><td>800 kg</td><td>৳25/kg</td><td><span class="badge bg-danger">Urgent</span></td></tr>
+                    <tr><td>Chittagong Foods</td><td>Hilsha Fish</td><td>200 kg</td><td>৳850/kg</td><td><span class="badge bg-warning text-dark">Normal</span></td></tr>
+                    <tr><td>Rajshahi Mart</td><td>Mango</td><td>300 kg</td><td>৳120/kg</td><td><span class="badge bg-success">Low</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notifications Section -->
+        <div class="dashboard-section" id="section-notifications">
+          <h4 style="font-weight:700;margin-bottom:20px">Notifications</h4>
+          <div class="notification-item unread">
+            <div class="noti-icon bg-success"><i class="bi bi-cart-check"></i></div>
+            <div class="noti-content">
+              <p><strong>New Order Received!</strong> Rahim Traders ordered 500kg Aman Rice.</p>
+              <small>2 hours ago</small>
+            </div>
+          </div>
+          <div class="notification-item unread">
+            <div class="noti-icon bg-primary"><i class="bi bi-clipboard-check"></i></div>
+            <div class="noti-content">
+              <p><strong>New Instruction:</strong> Krishi Officer Abdul Karim sent pest control advisory.</p>
+              <small>1 day ago</small>
+            </div>
+          </div>
+          <div class="notification-item">
+            <div class="noti-icon bg-warning"><i class="bi bi-exclamation-triangle"></i></div>
+            <div class="noti-content">
+              <p><strong>Price Alert:</strong> Rice market price increased by 5% in your area.</p>
+              <small>2 days ago</small>
+            </div>
+          </div>
+          <div class="notification-item">
+            <div class="noti-icon bg-info"><i class="bi bi-check-circle"></i></div>
+            <div class="noti-content">
+              <p><strong>Order Delivered:</strong> Order #ORD-998 has been successfully delivered.</p>
+              <small>3 days ago</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile Section -->
+        <div class="dashboard-section" id="section-profile">
+          <h4 style="font-weight:700;margin-bottom:20px">My Profile</h4>
+          <div class="card" style="border:none;box-shadow:0 2px 8px rgba(0,0,0,0.06)">
+            <div class="card-body">
+              <form>
+                <div class="row g-3">
+                  <div class="col-md-6 form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-control" value="Abdur Rahman" id="profileName">
+                  </div>
+                  <div class="col-md-6 form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" value="abdur@example.com" id="profileEmail">
+                  </div>
+                  <div class="col-md-6 form-group">
+                    <label class="form-label">Phone</label>
+                    <input type="tel" class="form-control" value="01712345678" id="profilePhone">
+                  </div>
+                  <div class="col-md-6 form-group">
+                    <label class="form-label">District</label>
+                    <input type="text" class="form-control" value="Bogura, Rajshahi" id="profileDistrict">
+                  </div>
+                  <div class="col-md-6 form-group">
+                    <label class="form-label">Farm Size</label>
+                    <input type="text" class="form-control" value="7 acres" id="profileFarmSize">
+                  </div>
+                  <div class="col-md-6 form-group">
+                    <label class="form-label">Primary Crops</label>
+                    <input type="text" class="form-control" value="Rice, Potato, Mango" id="profileCrops">
+                  </div>
+                </div>
+                <button class="btn-agri btn-agri-primary mt-3" onclick="updateProfile(this); return false;">Update Profile</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Add Product Modal -->
+  <div class="modal fade" id="addProductModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Add New Product</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="addProductForm">
+            <div class="form-group mb-3">
+              <label class="form-label">Product Name</label>
+              <input type="text" class="form-control" placeholder="e.g., Aman Rice" required>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-md-6 form-group">
+                <label class="form-label">Category</label>
+                <select class="form-select" required>
+                  <option value="">Select</option>
+                  <option>Grains</option>
+                  <option>Vegetables</option>
+                  <option>Fruits</option>
+                  <option>Spices</option>
+                  <option>Dairy</option>
+                  <option>Fish</option>
+                </select>
+              </div>
+              <div class="col-md-6 form-group">
+                <label class="form-label">Price (৳/kg)</label>
+                <input type="number" class="form-control" placeholder="0" required>
+              </div>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-md-6 form-group">
+                <label class="form-label">Available Stock (kg)</label>
+                <input type="number" class="form-control" placeholder="0" required>
+              </div>
+              <div class="col-md-6 form-group">
+                <label class="form-label">Harvest Date</label>
+                <input type="date" class="form-control">
+              </div>
+            </div>
+            <div class="form-group mb-3">
+              <label class="form-label">Description</label>
+              <textarea class="form-control" rows="3" placeholder="Describe your product..."></textarea>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn-agri btn-agri-primary" onclick="addProduct()">Add Product</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Land Modal -->
+  <div class="modal fade" id="addLandModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Add New Land</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="addLandForm">
+            <div class="form-group mb-3">
+              <label class="form-label">Land Name / Plot ID</label>
+              <input type="text" class="form-control" placeholder="e.g., Plot D" required>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-md-6 form-group">
+                <label class="form-label">Location (District)</label>
+                <input type="text" class="form-control" placeholder="e.g., Bogura" required>
+              </div>
+              <div class="col-md-6 form-group">
+                <label class="form-label">Upazila</label>
+                <input type="text" class="form-control" placeholder="e.g., Shibganj">
+              </div>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-md-6 form-group">
+                <label class="form-label">Size (acres)</label>
+                <input type="number" step="0.1" class="form-control" placeholder="0" required>
+              </div>
+              <div class="col-md-6 form-group">
+                <label class="form-label">Soil Type</label>
+                <select class="form-select" required>
+                  <option value="">Select Soil Type</option>
+                  <option>Clay Loam</option>
+                  <option>Sandy Loam</option>
+                  <option>Alluvial</option>
+                  <option>Red Soil</option>
+                  <option>Peaty</option>
+                  <option>Saline</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group mb-3">
+              <label class="form-label">Current Crop (optional)</label>
+              <input type="text" class="form-control" placeholder="e.g., Boro Rice">
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn-agri btn-agri-primary" onclick="addLand()">Add Land</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Crop Plan Modal -->
+  <div class="modal fade" id="newCropPlanModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Create New Crop Plan</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="newCropPlanForm">
+            <div class="form-group mb-3">
+              <label class="form-label">Crop Name</label>
+              <input type="text" class="form-control" placeholder="e.g., Boro Rice" required>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-md-6 form-group">
+                <label class="form-label">Season</label>
+                <select class="form-select" required>
+                  <option value="">Select Season</option>
+                  <option>Kharif-1 (Pre-monsoon)</option>
+                  <option>Kharif-2 (Monsoon)</option>
+                  <option>Rabi (Winter)</option>
+                  <option>Year-round</option>
+                </select>
+              </div>
+              <div class="col-md-6 form-group">
+                <label class="form-label">Year</label>
+                <input type="number" class="form-control" value="2026" required>
+              </div>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-md-6 form-group">
+                <label class="form-label">Select Land</label>
+                <select class="form-select" required>
+                  <option value="">Choose Land</option>
+                  <option>Plot A — Bogura (2.5 acres)</option>
+                  <option>Plot B — Rangpur (1.5 acres)</option>
+                  <option>Plot C — Rajshahi (3.0 acres)</option>
+                </select>
+              </div>
+              <div class="col-md-6 form-group">
+                <label class="form-label">Planned Quantity (kg)</label>
+                <input type="number" class="form-control" placeholder="0">
+              </div>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-md-6 form-group">
+                <label class="form-label">Planting Date</label>
+                <input type="date" class="form-control" required>
+              </div>
+              <div class="col-md-6 form-group">
+                <label class="form-label">Expected Harvest Date</label>
+                <input type="date" class="form-control">
+              </div>
+            </div>
+            <div class="form-group mb-3">
+              <label class="form-label">Notes</label>
+              <textarea class="form-control" rows="2" placeholder="Any additional notes..."></textarea>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn-agri btn-agri-primary" onclick="createCropPlan()">Create Plan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/dashboard.js"></script>
+  <script>initDashboard('farmer');</script>
+</body>
+</html>

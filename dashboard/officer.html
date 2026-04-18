@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Krishi Officer Dashboard — AgriLink</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">Agri<span>Link</span></div>
+      <div class="sidebar-user">
+        <div class="avatar"><i class="bi bi-person-circle" style="font-size:36px"></i></div>
+        <div class="user-info">
+          <h6 id="sidebarUserName">Officer Name</h6>
+          <span class="badge bg-secondary">Krishi Officer</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-section="overview"><i class="bi bi-grid"></i> Overview</a>
+        <a href="#" class="nav-item" data-section="farmers"><i class="bi bi-people"></i> Assigned Farmers</a>
+        <a href="#" class="nav-item" data-section="instructions"><i class="bi bi-send"></i> Send Instructions</a>
+        <a href="#" class="nav-item" data-section="cropplans"><i class="bi bi-calendar-event"></i> Review Crop Plans</a>
+        <a href="#" class="nav-item" data-section="reports"><i class="bi bi-file-earmark-text"></i> Reports</a>
+        <a href="#" class="nav-item" data-section="notifications"><i class="bi bi-bell"></i> Notifications</a>
+        <a href="#" class="nav-item" data-section="profile"><i class="bi bi-person"></i> Profile</a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="#" onclick="handleLogout()"><i class="bi bi-box-arrow-left"></i> Logout</a>
+      </div>
+    </aside>
+
+    <main class="dashboard-main">
+      <div class="topbar">
+        <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="bi bi-list"></i></button>
+        <h5 class="mb-0">Krishi Officer Dashboard</h5>
+        <div class="topbar-right">
+          <div class="notification-bell" onclick="showSection('notifications')"><i class="bi bi-bell"></i><span class="badge-dot"></span></div>
+          <span style="font-size:14px" id="topbarUserName">Officer</span>
+        </div>
+      </div>
+
+      <div class="dashboard-content">
+        <!-- Overview -->
+        <div class="dashboard-section active" id="section-overview">
+          <h4 style="font-weight:700;margin-bottom:20px">Overview</h4>
+          <div class="row g-4 mb-4">
+            <div class="col-md-3 col-6"><div class="stat-card green"><div class="icon"><i class="bi bi-people"></i></div><div class="value">35</div><div class="label">Assigned Farmers</div></div></div>
+            <div class="col-md-3 col-6"><div class="stat-card orange"><div class="icon"><i class="bi bi-send"></i></div><div class="value">48</div><div class="label">Instructions Sent</div></div></div>
+            <div class="col-md-3 col-6"><div class="stat-card blue"><div class="icon"><i class="bi bi-calendar-check"></i></div><div class="value">12</div><div class="label">Crop Plans Reviewed</div></div></div>
+            <div class="col-md-3 col-6"><div class="stat-card purple"><div class="icon"><i class="bi bi-map"></i></div><div class="value">3</div><div class="label">Zones Covered</div></div></div>
+          </div>
+
+          <div class="card" style="border:none;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:20px">
+            <div class="card-header bg-white"><h6 class="mb-0" style="font-weight:600">Farmers Needing Attention</h6></div>
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-hover table-dashboard mb-0">
+                  <thead><tr><th>Farmer</th><th>Location</th><th>Issue</th><th>Priority</th><th>Action</th></tr></thead>
+                  <tbody>
+                    <tr><td>Abdur Rahman</td><td>Bogura</td><td>Pest attack on rice field</td><td><span class="badge bg-danger">High</span></td><td><button class="btn btn-sm btn-primary" onclick="showSection('instructions')">Send Advice</button></td></tr>
+                    <tr><td>Jamal Hossain</td><td>Rajshahi</td><td>Soil quality declining</td><td><span class="badge bg-warning text-dark">Medium</span></td><td><button class="btn btn-sm btn-primary" onclick="showSection('instructions')">Send Advice</button></td></tr>
+                    <tr><td>Hafiz Ahmed</td><td>Dinajpur</td><td>Crop plan needs review</td><td><span class="badge bg-info text-dark">Low</span></td><td><button class="btn btn-sm btn-outline-primary" onclick="showSection('cropplans')">Review</button></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="border:none;box-shadow:0 2px 8px rgba(0,0,0,0.06)">
+            <div class="card-header bg-white"><h6 class="mb-0" style="font-weight:600">Recent Instructions Sent</h6></div>
+            <div class="card-body">
+              <div class="instruction-card">
+                <div class="d-flex justify-content-between"><h6 style="font-weight:600;font-size:14px">Pest Control Advisory → Abdur Rahman</h6><span style="font-size:12px;color:#999">Jan 25</span></div>
+                <p style="font-size:13px;color:#555;margin:5px 0">Apply Neem-based pesticide for BPH control. Spray in evening hours.</p>
+              </div>
+              <div class="instruction-card">
+                <div class="d-flex justify-content-between"><h6 style="font-weight:600;font-size:14px">Soil Testing Results → Abdur Rahman</h6><span style="font-size:12px;color:#999">Jan 20</span></div>
+                <p style="font-size:13px;color:#555;margin:5px 0">Low potassium detected. Apply MOP fertilizer at 50kg/acre.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Assigned Farmers -->
+        <div class="dashboard-section" id="section-farmers">
+          <h4 style="font-weight:700;margin-bottom:20px">Assigned Farmers</h4>
+          <div class="table-responsive">
+            <table class="table table-hover table-dashboard">
+              <thead><tr><th>Name</th><th>Location</th><th>Farm Size</th><th>Primary Crops</th><th>Lands</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody>
+                <tr><td>Abdur Rahman</td><td>Bogura, Rajshahi</td><td>7 acres</td><td>Rice, Potato, Mango</td><td>3</td><td><span class="badge-status delivered">Active</span></td><td><button class="btn btn-sm btn-outline-primary me-1" onclick="viewFarmer(this)">View</button><button class="btn btn-sm btn-primary" onclick="showSection('instructions')">Advise</button></td></tr>
+                <tr><td>Jamal Hossain</td><td>Rajshahi</td><td>4 acres</td><td>Onion, Garlic</td><td>2</td><td><span class="badge-status delivered">Active</span></td><td><button class="btn btn-sm btn-outline-primary me-1" onclick="viewFarmer(this)">View</button><button class="btn btn-sm btn-primary" onclick="showSection('instructions')">Advise</button></td></tr>
+                <tr><td>Hafiz Ahmed</td><td>Dinajpur</td><td>5.5 acres</td><td>Wheat, Potato</td><td>2</td><td><span class="badge-status delivered">Active</span></td><td><button class="btn btn-sm btn-outline-primary me-1" onclick="viewFarmer(this)">View</button><button class="btn btn-sm btn-primary" onclick="showSection('instructions')">Advise</button></td></tr>
+                <tr><td>Kamal Mia</td><td>Bogura</td><td>3 acres</td><td>Turmeric, Chili</td><td>1</td><td><span class="badge-status delivered">Active</span></td><td><button class="btn btn-sm btn-outline-primary me-1" onclick="viewFarmer(this)">View</button><button class="btn btn-sm btn-primary" onclick="showSection('instructions')">Advise</button></td></tr>
+                <tr><td>Rahim Sarker</td><td>Mymensingh</td><td>6 acres</td><td>Fish, Rice</td><td>3</td><td><span class="badge-status processing">Review Needed</span></td><td><button class="btn btn-sm btn-outline-primary me-1" onclick="viewFarmer(this)">View</button><button class="btn btn-sm btn-primary" onclick="showSection('instructions')">Advise</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Send Instructions -->
+        <div class="dashboard-section" id="section-instructions">
+          <h4 style="font-weight:700;margin-bottom:20px">Send Agricultural Instructions</h4>
+          <div class="card" style="border:none;box-shadow:0 2px 8px rgba(0,0,0,0.06)">
+            <div class="card-body">
+              <form>
+                <div class="row g-3">
+                  <div class="col-md-6 form-group">
+                    <label class="form-label">Select Farmer</label>
+                    <select class="form-select">
+                      <option>Abdur Rahman (Bogura)</option>
+                      <option>Jamal Hossain (Rajshahi)</option>
+                      <option>Hafiz Ahmed (Dinajpur)</option>
+                      <option>Kamal Mia (Bogura)</option>
+                      <option>Rahim Sarker (Mymensingh)</option>
+                      <option value="all">All Assigned Farmers</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6 form-group">
+                    <label class="form-label">Instruction Category</label>
+                    <select class="form-select">
+                      <option>Pest Control</option>
+                      <option>Soil Management</option>
+                      <option>Irrigation</option>
+                      <option>Fertilizer Application</option>
+                      <option>Crop Selection</option>
+                      <option>Weather Advisory</option>
+                      <option>General Advisory</option>
+                    </select>
+                  </div>
+                  <div class="col-12 form-group">
+                    <label class="form-label">Instruction Title</label>
+                    <input type="text" class="form-control" placeholder="e.g., Pest Control Advisory for Rice">
+                  </div>
+                  <div class="col-12 form-group">
+                    <label class="form-label">Instruction Details</label>
+                    <textarea class="form-control" rows="5" placeholder="Provide detailed instructions for the farmer..."></textarea>
+                  </div>
+                  <div class="col-md-6 form-group">
+                    <label class="form-label">Priority</label>
+                    <select class="form-select">
+                      <option>Normal</option>
+                      <option>High</option>
+                      <option>Urgent</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6 form-group">
+                    <label class="form-label">Related Land/Crop</label>
+                    <input type="text" class="form-control" placeholder="e.g., Plot A - Rice">
+                  </div>
+                </div>
+                <button class="btn-agri btn-agri-primary mt-3" onclick="sendInstruction(this); return false;"><i class="bi bi-send"></i> Send Instruction</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review Crop Plans -->
+        <div class="dashboard-section" id="section-cropplans">
+          <h4 style="font-weight:700;margin-bottom:20px">Review Crop Plans</h4>
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="crop-plan-card">
+                <div class="d-flex justify-content-between"><h6 style="font-weight:600">Boro Rice — Abdur Rahman</h6><span class="badge bg-warning text-dark">Pending Review</span></div>
+                <p style="font-size:13px;color:#666;margin:8px 0">Land: Plot A (2.5 acres), Bogura | Planned: Jan-May 2026</p>
+                <p style="font-size:13px;color:#555">Farmer plans to use BRRI Dhan-28 variety. Requesting soil amendment advice.</p>
+                <div class="d-flex gap-2 mt-2">
+                  <button class="btn btn-sm btn-success" onclick="approveCropPlan(this)">Approve</button>
+                  <button class="btn btn-sm btn-outline-primary" onclick="showSection('instructions')">Suggest Changes</button>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="crop-plan-card">
+                <div class="d-flex justify-content-between"><h6 style="font-weight:600">Wheat — Hafiz Ahmed</h6><span class="badge bg-warning text-dark">Pending Review</span></div>
+                <p style="font-size:13px;color:#666;margin:8px 0">Land: Main Field (3 acres), Dinajpur | Planned: Nov-Mar 2026</p>
+                <p style="font-size:13px;color:#555">First time growing wheat. Requesting variety recommendation for sandy loam soil.</p>
+                <div class="d-flex gap-2 mt-2">
+                  <button class="btn btn-sm btn-success" onclick="approveCropPlan(this)">Approve</button>
+                  <button class="btn btn-sm btn-outline-primary" onclick="showSection('instructions')">Suggest Changes</button>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="crop-plan-card">
+                <div class="d-flex justify-content-between"><h6 style="font-weight:600">Turmeric — Kamal Mia</h6><span class="badge bg-success">Approved</span></div>
+                <p style="font-size:13px;color:#666;margin:8px 0">Land: Garden Plot (1 acre), Bogura | Apr-Dec 2026</p>
+                <p style="font-size:13px;color:#555">Local variety turmeric. Approved with organic fertilizer recommendation.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reports -->
+        <div class="dashboard-section" id="section-reports">
+          <h4 style="font-weight:700;margin-bottom:20px">Activity Reports</h4>
+          <div class="row g-4 mb-4">
+            <div class="col-md-4">
+              <div class="card text-center" style="border:none;box-shadow:0 2px 8px rgba(0,0,0,0.06)">
+                <div class="card-body">
+                  <h3 style="font-weight:800;color:var(--primary)">48</h3>
+                  <p class="text-muted mb-0">Instructions Sent (This Month)</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card text-center" style="border:none;box-shadow:0 2px 8px rgba(0,0,0,0.06)">
+                <div class="card-body">
+                  <h3 style="font-weight:800;color:var(--secondary)">12</h3>
+                  <p class="text-muted mb-0">Crop Plans Reviewed</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card text-center" style="border:none;box-shadow:0 2px 8px rgba(0,0,0,0.06)">
+                <div class="card-body">
+                  <h3 style="font-weight:800;color:var(--accent)">8</h3>
+                  <p class="text-muted mb-0">Farm Visits Completed</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notifications -->
+        <div class="dashboard-section" id="section-notifications">
+          <h4 style="font-weight:700;margin-bottom:20px">Notifications</h4>
+          <div class="notification-item unread">
+            <div class="noti-icon bg-warning"><i class="bi bi-exclamation-triangle"></i></div>
+            <div class="noti-content"><p><strong>Urgent:</strong> Abdur Rahman reports pest attack in rice field.</p><small>1 hour ago</small></div>
+          </div>
+          <div class="notification-item unread">
+            <div class="noti-icon bg-primary"><i class="bi bi-calendar-event"></i></div>
+            <div class="noti-content"><p><strong>Crop Plan Submitted:</strong> Hafiz Ahmed submitted wheat crop plan for review.</p><small>3 hours ago</small></div>
+          </div>
+          <div class="notification-item">
+            <div class="noti-icon bg-success"><i class="bi bi-check-circle"></i></div>
+            <div class="noti-content"><p><strong>Instruction Read:</strong> Abdur Rahman read your pest control advisory.</p><small>1 day ago</small></div>
+          </div>
+        </div>
+
+        <!-- Profile -->
+        <div class="dashboard-section" id="section-profile">
+          <h4 style="font-weight:700;margin-bottom:20px">My Profile</h4>
+          <div class="card" style="border:none;box-shadow:0 2px 8px rgba(0,0,0,0.06)">
+            <div class="card-body">
+              <form>
+                <div class="row g-3">
+                  <div class="col-md-6 form-group"><label class="form-label">Full Name</label><input type="text" class="form-control" value="Abdul Karim"></div>
+                  <div class="col-md-6 form-group"><label class="form-label">Email</label><input type="email" class="form-control" value="karim.officer@gov.bd"></div>
+                  <div class="col-md-6 form-group"><label class="form-label">Phone</label><input type="tel" class="form-control" value="01512345678"></div>
+                  <div class="col-md-6 form-group"><label class="form-label">Officer ID</label><input type="text" class="form-control" value="KO-2024-0089"></div>
+                  <div class="col-md-6 form-group"><label class="form-label">Assigned Area</label><input type="text" class="form-control" value="Bogura, Rajshahi Division"></div>
+                  <div class="col-md-6 form-group"><label class="form-label">Designation</label><input type="text" class="form-control" value="Upazila Agriculture Officer"></div>
+                </div>
+                <button class="btn-agri btn-agri-primary mt-3" onclick="updateProfile(this); return false;">Update Profile</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/dashboard.js"></script>
+  <script>initDashboard('officer');</script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consumer Dashboard — AgriLink</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">Agri<span>Link</span></div>
+      <div class="sidebar-user">
+        <div class="avatar"><i class="bi bi-person-circle" style="font-size:36px"></i></div>
+        <div class="user-info">
+          <h6 id="sidebarUserName">Consumer Name</h6>
+          <span class="badge bg-primary">Consumer</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-section="overview"><i class="bi bi-grid"></i> Overview</a>
+        <a href="../products.html" class="nav-item"><i class="bi bi-shop"></i> Browse Products</a>
+        <a href="#" class="nav-item" data-section="myorders"><i class="bi bi-bag"></i> My Orders</a>
+        <a href="#" class="nav-item" data-section="pricecompare"><i class="bi bi-tags"></i> Price Comparison</a>
+        <a href="#" class="nav-item" data-section="reviews"><i class="bi bi-star"></i> My Reviews</a>
+        <a href="#" class="nav-item" data-section="notifications"><i class="bi bi-bell"></i> Notifications</a>
+        <a href="#" class="nav-item" data-section="profile"><i class="bi bi-person"></i> Profile</a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="#" onclick="handleLogout()"><i class="bi bi-box-arrow-left"></i> Logout</a>
+      </div>
+    </aside>
+
+    <main class="dashboard-main">
+      <div class="topbar">
+        <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="bi bi-list"></i></button>
+        <h5 class="mb-0">Consumer Dashboard</h5>
+        <div class="topbar-right">
+          <div class="notification-bell" onclick="showSection('notifications')"><i class="bi bi-bell"></i><span class="badge-dot"></span></div>
+          <span style="font-size:14px" id="topbarUserName">Consumer</span>
+        </div>
+      </div>
+
+      <div class="dashboard-content">
+        <!-- Overview -->
+        <div class="dashboard-section active" id="section-overview">
+          <h4 style="font-weight:700;margin-bottom:20px">Overview</h4>
+          <div class="row g-4 mb-4">
+            <div class="col-md-3 col-6"><div class="stat-card green"><div class="icon"><i class="bi bi-bag-check"></i></div><div class="value">18</div><div class="label">Total Orders</div></div></div>
+            <div class="col-md-3 col-6"><div class="stat-card orange"><div class="icon"><i class="bi bi-currency-exchange"></i></div><div class="value">৳12,500</div><div class="label">Total Spent</div></div></div>
+            <div class="col-md-3 col-6"><div class="stat-card blue"><div class="icon"><i class="bi bi-star-fill"></i></div><div class="value">8</div><div class="label">Reviews Given</div></div></div>
+            <div class="col-md-3 col-6"><div class="stat-card purple"><div class="icon"><i class="bi bi-heart-fill"></i></div><div class="value">5</div><div class="label">Saved Farmers</div></div></div>
+          </div>
+
+          <!-- Order Tracking -->
+          <div class="card" style="border:none;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:20px">
+            <div class="card-header bg-white"><h6 class="mb-0" style="font-weight:600">Active Order Tracking — #ORD-1003</h6></div>
+            <div class="card-body">
+              <div class="order-tracker">
+                <div class="tracker-step completed">
+                  <div class="step-icon"><i class="bi bi-check"></i></div>
+                  <div class="step-label">Order Placed</div>
+                  <div class="step-date">Jan 20</div>
+                </div>
+                <div class="tracker-line completed"></div>
+                <div class="tracker-step completed">
+                  <div class="step-icon"><i class="bi bi-check"></i></div>
+                  <div class="step-label">Confirmed</div>
+                  <div class="step-date">Jan 21</div>
+                </div>
+                <div class="tracker-line active"></div>
+                <div class="tracker-step active">
+                  <div class="step-icon"><i class="bi bi-truck"></i></div>
+                  <div class="step-label">In Transit</div>
+                  <div class="step-date">Jan 23</div>
+                </div>
+                <div class="tracker-line"></div>
+                <div class="tracker-step">
+                  <div class="step-icon"><i class="bi bi-house-door"></i></div>
+                  <div class="step-label">Delivered</div>
+                  <div class="step-date">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Orders -->
+          <div class="card" style="border:none;box-shadow:0 2px 8px rgba(0,0,0,0.06)">
+            <div class="card-header bg-white"><h6 class="mb-0" style="font-weight:600">Recent Orders</h6></div>
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-hover table-dashboard mb-0">
+                  <thead><tr><th>Order ID</th><th>Product</th><th>From</th><th>Qty</th><th>Amount</th><th>Status</th></tr></thead>
+                  <tbody>
+                    <tr><td>#ORD-1003</td><td>Onion</td><td>Abdur Rahman (Farmer)</td><td>5 kg</td><td>৳350</td><td><span class="badge-status processing">In Transit</span></td></tr>
+                    <tr><td>#ORD-1010</td><td>Aman Rice</td><td>Dhaka Fresh Mart</td><td>10 kg</td><td>৳440</td><td><span class="badge-status delivered">Delivered</span></td></tr>
+                    <tr><td>#ORD-1015</td><td>Mango</td><td>Rajshahi Traders</td><td>3 kg</td><td>৳360</td><td><span class="badge-status delivered">Delivered</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- My Orders -->
+        <div class="dashboard-section" id="section-myorders">
+          <h4 style="font-weight:700;margin-bottom:20px">My Orders</h4>
+          <div class="table-responsive">
+            <table class="table table-hover table-dashboard">
+              <thead><tr><th>Order ID</th><th>Product</th><th>Seller</th><th>Qty</th><th>Amount</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody>
+                <tr><td>#ORD-1003</td><td>Onion</td><td>Abdur Rahman</td><td>5 kg</td><td>৳350</td><td>Jan 20</td><td><span class="badge-status processing">In Transit</span></td><td><button class="btn btn-sm btn-outline-primary" onclick="trackOrder(this)">Track</button></td></tr>
+                <tr><td>#ORD-1010</td><td>Aman Rice</td><td>Dhaka Fresh Mart</td><td>10 kg</td><td>৳440</td><td>Jan 15</td><td><span class="badge-status delivered">Delivered</span></td><td><button class="btn btn-sm btn-outline-warning" onclick="reviewOrder(this)">Review</button></td></tr>
+                <tr><td>#ORD-1015</td><td>Mango</td><td>Rajshahi Traders</td><td>3 kg</td><td>৳360</td><td>Jan 12</td><td><span class="badge-status delivered">Delivered</span></td><td><button class="btn btn-sm btn-outline-warning" onclick="reviewOrder(this)">Review</button></td></tr>
+                <tr><td>#ORD-1018</td><td>Potato</td><td>Dhaka Fresh Mart</td><td>5 kg</td><td>৳165</td><td>Jan 10</td><td><span class="badge-status delivered">Delivered</span></td><td><span style="font-size:12px;color:green">✓ Reviewed</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Price Comparison -->
+        <div class="dashboard-section" id="section-pricecompare">
+          <h4 style="font-weight:700;margin-bottom:20px">Price Comparison</h4>
+          <p style="font-size:14px;color:#666;margin-bottom:20px">Compare prices across farmers, wholesalers, and retailers to get the best deal.</p>
+          <div class="table-responsive">
+            <table class="table table-hover table-dashboard">
+              <thead><tr><th>Product</th><th>Direct Farmer</th><th>Wholesaler</th><th>Retailer</th><th>Best Price</th><th>Action</th></tr></thead>
+              <tbody>
+                <tr><td>Aman Rice (per kg)</td><td>৳30</td><td>৳38</td><td>৳44</td><td style="color:green;font-weight:600">৳30 (Farmer)</td><td><a href="../products.html" style="font-size:13px;color:var(--primary)">Buy →</a></td></tr>
+                <tr><td>Onion (per kg)</td><td>৳70</td><td>৳85</td><td>৳95</td><td style="color:green;font-weight:600">৳70 (Farmer)</td><td><a href="../products.html" style="font-size:13px;color:var(--primary)">Buy →</a></td></tr>
+                <tr><td>Potato (per kg)</td><td>৳25</td><td>৳28</td><td>৳33</td><td style="color:green;font-weight:600">৳25 (Farmer)</td><td><a href="../products.html" style="font-size:13px;color:var(--primary)">Buy →</a></td></tr>
+                <tr><td>Turmeric (per kg)</td><td>৳200</td><td>৳240</td><td>৳280</td><td style="color:green;font-weight:600">৳200 (Farmer)</td><td><a href="../products.html" style="font-size:13px;color:var(--primary)">Buy →</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Reviews -->
+        <div class="dashboard-section" id="section-reviews">
+          <h4 style="font-weight:700;margin-bottom:20px">My Reviews</h4>
+          <div class="card mb-3" style="border:none;box-shadow:0 2px 8px rgba(0,0,0,0.06)">
+            <div class="card-header bg-white"><h6 class="mb-0" style="font-weight:600">Write a Review</h6></div>
+            <div class="card-body">
+              <form>
+                <div class="row g-3">
+                  <div class="col-md-6 form-group">
+                    <label class="form-label">Product / Seller</label>
+                    <select class="form-select">
+                      <option>Aman Rice — Abdur Rahman</option>
+                      <option>Mango — Rajshahi Traders</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6 form-group">
+                    <label class="form-label">Rating</label>
+                    <select class="form-select">
+                      <option>⭐⭐⭐⭐⭐ (5)</option>
+                      <option>⭐⭐⭐⭐ (4)</option>
+                      <option>⭐⭐⭐ (3)</option>
+                      <option>⭐⭐ (2)</option>
+                      <option>⭐ (1)</option>
+                    </select>
+                  </div>
+                  <div class="col-12 form-group">
+                    <label class="form-label">Your Review</label>
+                    <textarea class="form-control" rows="3" placeholder="Share your experience..."></textarea>
+                  </div>
+                </div>
+                <button class="btn-agri btn-agri-primary mt-3" onclick="submitReview(this); return false;">Submit Review</button>
+              </form>
+            </div>
+          </div>
+          <div class="card" style="border:none;box-shadow:0 2px 8px rgba(0,0,0,0.06)">
+            <div class="card-header bg-white"><h6 class="mb-0" style="font-weight:600">Past Reviews</h6></div>
+            <div class="card-body">
+              <div style="border-bottom:1px solid #eee;padding:12px 0">
+                <div class="d-flex justify-content-between"><strong style="font-size:14px">Potato — Dhaka Fresh Mart</strong><span style="font-size:12px;color:#999">Jan 12</span></div>
+                <div style="color:#f59e0b;font-size:14px">⭐⭐⭐⭐⭐</div>
+                <p style="font-size:13px;color:#555;margin:5px 0 0">Fresh and good quality. Delivered on time. Will order again!</p>
+              </div>
+              <div style="padding:12px 0">
+                <div class="d-flex justify-content-between"><strong style="font-size:14px">Aman Rice — Abdur Rahman</strong><span style="font-size:12px;color:#999">Jan 5</span></div>
+                <div style="color:#f59e0b;font-size:14px">⭐⭐⭐⭐</div>
+                <p style="font-size:13px;color:#555;margin:5px 0 0">Good quality rice. Slightly delayed delivery but overall satisfied.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notifications -->
+        <div class="dashboard-section" id="section-notifications">
+          <h4 style="font-weight:700;margin-bottom:20px">Notifications</h4>
+          <div class="notification-item unread">
+            <div class="noti-icon bg-primary"><i class="bi bi-truck"></i></div>
+            <div class="noti-content"><p><strong>Order In Transit:</strong> Your Onion order #ORD-1003 is on the way!</p><small>2 hours ago</small></div>
+          </div>
+          <div class="notification-item unread">
+            <div class="noti-icon bg-success"><i class="bi bi-tags"></i></div>
+            <div class="noti-content"><p><strong>Price Drop!</strong> Rice prices dropped by 5% from farmer sources.</p><small>1 day ago</small></div>
+          </div>
+          <div class="notification-item">
+            <div class="noti-icon bg-info"><i class="bi bi-check-circle"></i></div>
+            <div class="noti-content"><p><strong>Review Appreciated:</strong> Abdur Rahman thanked you for your review.</p><small>3 days ago</small></div>
+          </div>
+        </div>
+
+        <!-- Profile -->
+        <div class="dashboard-section" id="section-profile">
+          <h4 style="font-weight:700;margin-bottom:20px">My Profile</h4>
+          <div class="card" style="border:none;box-shadow:0 2px 8px rgba(0,0,0,0.06)">
+            <div class="card-body">
+              <form>
+                <div class="row g-3">
+                  <div class="col-md-6 form-group"><label class="form-label">Full Name</label><input type="text" class="form-control" value="Sakib Hasan"></div>
+                  <div class="col-md-6 form-group"><label class="form-label">Email</label><input type="email" class="form-control" value="sakib@email.com"></div>
+                  <div class="col-md-6 form-group"><label class="form-label">Phone</label><input type="tel" class="form-control" value="01612345678"></div>
+                  <div class="col-md-6 form-group"><label class="form-label">Address</label><input type="text" class="form-control" value="Mirpur-10, Dhaka"></div>
+                </div>
+                <button class="btn-agri btn-agri-primary mt-3" onclick="updateProfile(this); return false;">Update Profile</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/dashboard.js"></script>
+  <script>initDashboard('consumer');</script>
+</body>
+</html>

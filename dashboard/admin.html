@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — AgriLink</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">Agri<span>Link</span></div>
+      <div class="sidebar-user">
+        <div class="avatar"><i class="bi bi-person-circle" style="font-size:36px"></i></div>
+        <div class="user-info">
+          <h6 id="sidebarUserName">Admin</h6>
+          <span class="badge bg-danger">Admin</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-section="overview"><i class="bi bi-grid"></i> Overview</a>
+        <a href="#" class="nav-item" data-section="users"><i class="bi bi-people"></i> User Management</a>
+        <a href="#" class="nav-item" data-section="products"><i class="bi bi-box-seam"></i> Products</a>
+        <a href="#" class="nav-item" data-section="transactions"><i class="bi bi-receipt"></i> Transactions</a>
+        <a href="#" class="nav-item" data-section="reports"><i class="bi bi-graph-up"></i> Reports</a>
+        <a href="#" class="nav-item" data-section="settings"><i class="bi bi-gear"></i> Settings</a>
+        <a href="#" class="nav-item" data-section="notifications"><i class="bi bi-bell"></i> Notifications</a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="#" onclick="handleLogout()"><i class="bi bi-box-arrow-left"></i> Logout</a>
+      </div>
+    </aside>
+
+    <main class="dashboard-main">
+      <div class="topbar">
+        <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="bi bi-list"></i></button>
+        <h5 class="mb-0">Admin Dashboard</h5>
+        <div class="topbar-right">
+          <div class="notification-bell" onclick="showSection('notifications')"><i class="bi bi-bell"></i><span class="badge-dot"></span></div>
+          <span style="font-size:14px" id="topbarUserName">Admin</span>
+        </div>
+      </div>
+
+      <div class="dashboard-content">
+        <!-- Overview -->
+        <div class="dashboard-section active" id="section-overview">
+          <h4 style="font-weight:700;margin-bottom:20px">System Overview</h4>
+          <div class="row g-4 mb-4">
+            <div class="col-md-3 col-6"><div class="stat-card green"><div class="icon"><i class="bi bi-people"></i></div><div class="value">324</div><div class="label">Total Users</div></div></div>
+            <div class="col-md-3 col-6"><div class="stat-card orange"><div class="icon"><i class="bi bi-receipt"></i></div><div class="value">1,247</div><div class="label">Total Orders</div></div></div>
+            <div class="col-md-3 col-6"><div class="stat-card blue"><div class="icon"><i class="bi bi-currency-exchange"></i></div><div class="value">৳18.5L</div><div class="label">Total Revenue</div></div></div>
+            <div class="col-md-3 col-6"><div class="stat-card purple"><div class="icon"><i class="bi bi-box-seam"></i></div><div class="value">568</div><div class="label">Active Products</div></div></div>
+          </div>
+
+          <!-- User Breakdown -->
+          <div class="row g-4 mb-4">
+            <div class="col-md-8">
+              <div class="card" style="border:none;box-shadow:0 2px 8px rgba(0,0,0,0.06)">
+                <div class="card-header bg-white"><h6 class="mb-0" style="font-weight:600">User Distribution</h6></div>
+                <div class="card-body">
+                  <div class="row text-center g-3">
+                    <div class="col">
+                      <div style="width:50px;height:50px;border-radius:50%;background:#e8f5e9;display:flex;align-items:center;justify-content:center;margin:0 auto 6px"><i class="bi bi-flower1" style="color:var(--primary);font-size:20px"></i></div>
+                      <h5 style="font-weight:700;margin:0">142</h5>
+                      <small class="text-muted">Farmers</small>
+                    </div>
+                    <div class="col">
+                      <div style="width:50px;height:50px;border-radius:50%;background:#fff3e0;display:flex;align-items:center;justify-content:center;margin:0 auto 6px"><i class="bi bi-truck" style="color:var(--secondary);font-size:20px"></i></div>
+                      <h5 style="font-weight:700;margin:0">38</h5>
+                      <small class="text-muted">Wholesalers</small>
+                    </div>
+                    <div class="col">
+                      <div style="width:50px;height:50px;border-radius:50%;background:#e3f2fd;display:flex;align-items:center;justify-content:center;margin:0 auto 6px"><i class="bi bi-shop" style="color:var(--accent);font-size:20px"></i></div>
+                      <h5 style="font-weight:700;margin:0">56</h5>
+                      <small class="text-muted">Retailers</small>
+                    </div>
+                    <div class="col">
+                      <div style="width:50px;height:50px;border-radius:50%;background:#f3e5f5;display:flex;align-items:center;justify-content:center;margin:0 auto 6px"><i class="bi bi-person" style="color:#9C27B0;font-size:20px"></i></div>
+                      <h5 style="font-weight:700;margin:0">78</h5>
+                      <small class="text-muted">Consumers</small>
+                    </div>
+                    <div class="col">
+                      <div style="width:50px;height:50px;border-radius:50%;background:#eceff1;display:flex;align-items:center;justify-content:center;margin:0 auto 6px"><i class="bi bi-clipboard-check" style="color:#546E7A;font-size:20px"></i></div>
+                      <h5 style="font-weight:700;margin:0">10</h5>
+                      <small class="text-muted">Officers</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card" style="border:none;box-shadow:0 2px 8px rgba(0,0,0,0.06);height:100%">
+                <div class="card-header bg-white"><h6 class="mb-0" style="font-weight:600">Quick Actions</h6></div>
+                <div class="card-body d-flex flex-column gap-2">
+                  <button class="btn btn-outline-primary btn-sm text-start" onclick="showSection('users')"><i class="bi bi-person-plus me-2"></i>Manage Users</button>
+                  <button class="btn btn-outline-success btn-sm text-start" onclick="showSection('products')"><i class="bi bi-box-seam me-2"></i>Review Products</button>
+                  <button class="btn btn-outline-warning btn-sm text-start" onclick="showSection('transactions')"><i class="bi bi-receipt me-2"></i>View Transactions</button>
+                  <button class="btn btn-outline-info btn-sm text-start" onclick="showSection('reports')"><i class="bi bi-graph-up me-2"></i>Generate Report</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Transactions -->
+          <div class="card" style="border:none;box-shadow:0 2px 8px rgba(0,0,0,0.06)">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+              <h6 class="mb-0" style="font-weight:600">Recent Transactions</h6>
+              <a href="#" onclick="showSection('transactions')" style="font-size:13px;color:var(--primary);text-decoration:none">View All →</a>
+            </div>
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-hover table-dashboard mb-0">
+                  <thead><tr><th>ID</th><th>Buyer</th><th>Seller</th><th>Product</th><th>Amount</th><th>Date</th><th>Status</th></tr></thead>
+                  <tbody>
+                    <tr><td>#TXN-5001</td><td>Rahim Trading (W)</td><td>Abdur Rahman (F)</td><td>Aman Rice</td><td>৳30,000</td><td>Jan 25</td><td><span class="badge-status delivered">Completed</span></td></tr>
+                    <tr><td>#TXN-5002</td><td>Dhaka Mart (R)</td><td>Rahim Trading (W)</td><td>Rice, Onion</td><td>৳12,050</td><td>Jan 24</td><td><span class="badge-status processing">Processing</span></td></tr>
+                    <tr><td>#TXN-5003</td><td>Sakib Hasan (C)</td><td>Dhaka Mart (R)</td><td>Rice</td><td>৳440</td><td>Jan 23</td><td><span class="badge-status delivered">Completed</span></td></tr>
+                    <tr><td>#TXN-5004</td><td>Fresh Foods (W)</td><td>Jamal Hossain (F)</td><td>Onion</td><td>৳35,000</td><td>Jan 22</td><td><span class="badge-status confirmed">Confirmed</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- User Management -->
+        <div class="dashboard-section" id="section-users">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 style="font-weight:700;margin:0">User Management</h4>
+            <div class="d-flex gap-2">
+              <select class="form-select form-select-sm" style="width:auto">
+                <option>All Roles</option><option>Farmer</option><option>Wholesaler</option><option>Retailer</option><option>Consumer</option><option>Krishi Officer</option>
+              </select>
+              <input type="text" class="form-control form-control-sm" placeholder="Search users..." style="width:200px">
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover table-dashboard">
+              <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>District</th><th>Joined</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody>
+                <tr><td>#U001</td><td>Abdur Rahman</td><td>abdur@example.com</td><td><span class="badge bg-success">Farmer</span></td><td>Bogura</td><td>Dec 2025</td><td><span class="badge-status delivered">Active</span></td><td><button class="btn btn-sm btn-outline-primary me-1" onclick="editUser(this)">Edit</button><button class="btn btn-sm btn-outline-danger" onclick="banUser(this)">Ban</button></td></tr>
+                <tr><td>#U002</td><td>Rahim Trading Co.</td><td>rahim@trading.com</td><td><span class="badge bg-warning text-dark">Wholesaler</span></td><td>Dhaka</td><td>Dec 2025</td><td><span class="badge-status delivered">Active</span></td><td><button class="btn btn-sm btn-outline-primary me-1" onclick="editUser(this)">Edit</button><button class="btn btn-sm btn-outline-danger" onclick="banUser(this)">Ban</button></td></tr>
+                <tr><td>#U003</td><td>Dhaka Fresh Mart</td><td>karim@freshmart.com</td><td><span class="badge bg-info text-dark">Retailer</span></td><td>Dhaka</td><td>Jan 2026</td><td><span class="badge-status delivered">Active</span></td><td><button class="btn btn-sm btn-outline-primary me-1" onclick="editUser(this)">Edit</button><button class="btn btn-sm btn-outline-danger" onclick="banUser(this)">Ban</button></td></tr>
+                <tr><td>#U004</td><td>Sakib Hasan</td><td>sakib@email.com</td><td><span class="badge bg-primary">Consumer</span></td><td>Dhaka</td><td>Jan 2026</td><td><span class="badge-status delivered">Active</span></td><td><button class="btn btn-sm btn-outline-primary me-1" onclick="editUser(this)">Edit</button><button class="btn btn-sm btn-outline-danger" onclick="banUser(this)">Ban</button></td></tr>
+                <tr><td>#U005</td><td>Abdul Karim</td><td>karim.officer@gov.bd</td><td><span class="badge bg-secondary">Officer</span></td><td>Bogura</td><td>Nov 2025</td><td><span class="badge-status delivered">Active</span></td><td><button class="btn btn-sm btn-outline-primary me-1" onclick="editUser(this)">Edit</button><button class="btn btn-sm btn-outline-danger" onclick="banUser(this)">Ban</button></td></tr>
+                <tr><td>#U006</td><td>Jamal Hossain</td><td>jamal@farmer.com</td><td><span class="badge bg-success">Farmer</span></td><td>Rajshahi</td><td>Dec 2025</td><td><span class="badge-status pending">Pending</span></td><td><button class="btn btn-sm btn-success me-1" onclick="approveUser(this)">Approve</button><button class="btn btn-sm btn-outline-danger" onclick="rejectUser(this)">Reject</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Products -->
+        <div class="dashboard-section" id="section-products">
+          <h4 style="font-weight:700;margin-bottom:20px">Product Management</h4>
+          <div class="table-responsive">
+            <table class="table table-hover table-dashboard">
+              <thead><tr><th>Product</th><th>Farmer</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody>
+                <tr><td>Aman Rice</td><td>Abdur Rahman</td><td>Grains</td><td>৳30/kg</td><td>500 kg</td><td><span class="badge-status delivered">Active</span></td><td><button class="btn btn-sm btn-outline-primary me-1" onclick="viewAdminProduct(this)">View</button><button class="btn btn-sm btn-outline-danger" onclick="removeProduct(this)">Remove</button></td></tr>
+                <tr><td>Red Potato</td><td>Abdur Rahman</td><td>Vegetables</td><td>৳25/kg</td><td>300 kg</td><td><span class="badge-status delivered">Active</span></td><td><button class="btn btn-sm btn-outline-primary me-1" onclick="viewAdminProduct(this)">View</button><button class="btn btn-sm btn-outline-danger" onclick="removeProduct(this)">Remove</button></td></tr>
+                <tr><td>Onion</td><td>Jamal Hossain</td><td>Vegetables</td><td>৳70/kg</td><td>800 kg</td><td><span class="badge-status delivered">Active</span></td><td><button class="btn btn-sm btn-outline-primary me-1" onclick="viewAdminProduct(this)">View</button><button class="btn btn-sm btn-outline-danger" onclick="removeProduct(this)">Remove</button></td></tr>
+                <tr><td>Hilsa Fish</td><td>Rahim Sarker</td><td>Fish</td><td>৳800/kg</td><td>50 kg</td><td><span class="badge-status pending">Under Review</span></td><td><button class="btn btn-sm btn-success me-1" onclick="approveProduct(this)">Approve</button><button class="btn btn-sm btn-outline-danger" onclick="rejectProduct(this)">Reject</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Transactions -->
+        <div class="dashboard-section" id="section-transactions">
+          <h4 style="font-weight:700;margin-bottom:20px">All Transactions</h4>
+          <div class="d-flex gap-2 mb-3 flex-wrap">
+            <select class="form-select form-select-sm" style="width:auto"><option>All Types</option><option>Farmer → Wholesaler</option><option>Wholesaler → Retailer</option><option>Any → Consumer</option></select>
+            <input type="date" class="form-control form-control-sm" style="width:auto">
+            <input type="date" class="form-control form-control-sm" style="width:auto">
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover table-dashboard">
+              <thead><tr><th>ID</th><th>Type</th><th>Buyer</th><th>Seller</th><th>Product</th><th>Qty</th><th>Amount</th><th>Date</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>#TXN-5001</td><td>F→W</td><td>Rahim Trading</td><td>Abdur Rahman</td><td>Aman Rice</td><td>1000 kg</td><td>৳30,000</td><td>Jan 25</td><td><span class="badge-status delivered">Completed</span></td></tr>
+                <tr><td>#TXN-5002</td><td>W→R</td><td>Dhaka Mart</td><td>Rahim Trading</td><td>Rice, Onion</td><td>150 kg</td><td>৳12,050</td><td>Jan 24</td><td><span class="badge-status processing">Processing</span></td></tr>
+                <tr><td>#TXN-5003</td><td>R→C</td><td>Sakib Hasan</td><td>Dhaka Mart</td><td>Rice</td><td>10 kg</td><td>৳440</td><td>Jan 23</td><td><span class="badge-status delivered">Completed</span></td></tr>
+                <tr><td>#TXN-5004</td><td>F→W</td><td>Fresh Foods</td><td>Jamal Hossain</td><td>Onion</td><td>500 kg</td><td>৳35,000</td><td>Jan 22</td><td><span class="badge-status confirmed">Confirmed</span></td></tr>
+                <tr><td>#TXN-5005</td><td>F→C</td><td>Sakib Hasan</td><td>Abdur Rahman</td><td>Onion</td><td>5 kg</td><td>৳350</td><td>Jan 20</td><td><span class="badge-status processing">In Transit</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Reports -->
+        <div class="dashboard-section" id="section-reports">
+          <h4 style="font-weight:700;margin-bottom:20px">System Reports</h4>
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="card" style="border:none;box-shadow:0 2px 8px rgba(0,0,0,0.06)">
+                <div class="card-header bg-white"><h6 class="mb-0" style="font-weight:600">Monthly Revenue</h6></div>
+                <div class="card-body">
+                  <div style="display:flex;align-items:flex-end;gap:8px;height:160px;justify-content:center">
+                    <div style="display:flex;flex-direction:column;align-items:center"><div style="width:30px;height:40px;background:#a5d6a7;border-radius:4px 4px 0 0"></div><small style="font-size:10px">Sep</small></div>
+                    <div style="display:flex;flex-direction:column;align-items:center"><div style="width:30px;height:65px;background:#81c784;border-radius:4px 4px 0 0"></div><small style="font-size:10px">Oct</small></div>
+                    <div style="display:flex;flex-direction:column;align-items:center"><div style="width:30px;height:95px;background:#66bb6a;border-radius:4px 4px 0 0"></div><small style="font-size:10px">Nov</small></div>
+                    <div style="display:flex;flex-direction:column;align-items:center"><div style="width:30px;height:130px;background:#4caf50;border-radius:4px 4px 0 0"></div><small style="font-size:10px">Dec</small></div>
+                    <div style="display:flex;flex-direction:column;align-items:center"><div style="width:30px;height:150px;background:var(--primary);border-radius:4px 4px 0 0"></div><small style="font-size:10px">Jan</small></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card" style="border:none;box-shadow:0 2px 8px rgba(0,0,0,0.06)">
+                <div class="card-header bg-white"><h6 class="mb-0" style="font-weight:600">Top Products</h6></div>
+                <div class="card-body">
+                  <div style="margin-bottom:12px"><div class="d-flex justify-content-between mb-1"><span style="font-size:13px">Aman Rice</span><span style="font-size:13px;font-weight:600">৳4.5L</span></div><div style="height:8px;background:#e0e0e0;border-radius:4px"><div style="width:90%;height:100%;background:var(--primary);border-radius:4px"></div></div></div>
+                  <div style="margin-bottom:12px"><div class="d-flex justify-content-between mb-1"><span style="font-size:13px">Onion</span><span style="font-size:13px;font-weight:600">৳3.8L</span></div><div style="height:8px;background:#e0e0e0;border-radius:4px"><div style="width:76%;height:100%;background:var(--secondary);border-radius:4px"></div></div></div>
+                  <div style="margin-bottom:12px"><div class="d-flex justify-content-between mb-1"><span style="font-size:13px">Potato</span><span style="font-size:13px;font-weight:600">৳2.2L</span></div><div style="height:8px;background:#e0e0e0;border-radius:4px"><div style="width:44%;height:100%;background:var(--accent);border-radius:4px"></div></div></div>
+                  <div><div class="d-flex justify-content-between mb-1"><span style="font-size:13px">Mango</span><span style="font-size:13px;font-weight:600">৳1.8L</span></div><div style="height:8px;background:#e0e0e0;border-radius:4px"><div style="width:36%;height:100%;background:#9C27B0;border-radius:4px"></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Settings -->
+        <div class="dashboard-section" id="section-settings">
+          <h4 style="font-weight:700;margin-bottom:20px">System Settings</h4>
+          <div class="card" style="border:none;box-shadow:0 2px 8px rgba(0,0,0,0.06)">
+            <div class="card-body">
+              <form>
+                <h6 style="font-weight:600;margin-bottom:15px">General Settings</h6>
+                <div class="row g-3 mb-4">
+                  <div class="col-md-6 form-group"><label class="form-label">Site Name</label><input type="text" class="form-control" value="AgriLink"></div>
+                  <div class="col-md-6 form-group"><label class="form-label">Admin Email</label><input type="email" class="form-control" value="admin@agrilink.com.bd"></div>
+                  <div class="col-md-6 form-group"><label class="form-label">Default Currency</label><input type="text" class="form-control" value="BDT (৳)"></div>
+                  <div class="col-md-6 form-group"><label class="form-label">Registration</label><select class="form-select"><option>Open (auto approve)</option><option selected>Require Admin Approval</option><option>Closed</option></select></div>
+                </div>
+                <h6 style="font-weight:600;margin-bottom:15px">Notifications</h6>
+                <div class="form-check mb-2"><input class="form-check-input" type="checkbox" checked><label class="form-check-label" style="font-size:13px">Email notifications for new registrations</label></div>
+                <div class="form-check mb-2"><input class="form-check-input" type="checkbox" checked><label class="form-check-label" style="font-size:13px">Email notifications for new orders</label></div>
+                <div class="form-check mb-3"><input class="form-check-input" type="checkbox"><label class="form-check-label" style="font-size:13px">Weekly summary report</label></div>
+                <button class="btn-agri btn-agri-primary" onclick="saveSettings(this); return false;">Save Settings</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notifications -->
+        <div class="dashboard-section" id="section-notifications">
+          <h4 style="font-weight:700;margin-bottom:20px">System Notifications</h4>
+          <div class="notification-item unread">
+            <div class="noti-icon bg-success"><i class="bi bi-person-plus"></i></div>
+            <div class="noti-content"><p><strong>New Registration:</strong> Jamal Hossain (Farmer) awaiting approval.</p><small>1 hour ago</small></div>
+          </div>
+          <div class="notification-item unread">
+            <div class="noti-icon bg-warning"><i class="bi bi-exclamation-triangle"></i></div>
+            <div class="noti-content"><p><strong>Product Report:</strong> Hilsa Fish listing flagged for unusual pricing.</p><small>3 hours ago</small></div>
+          </div>
+          <div class="notification-item">
+            <div class="noti-icon bg-primary"><i class="bi bi-graph-up"></i></div>
+            <div class="noti-content"><p><strong>Milestone:</strong> Platform reached 300+ registered users!</p><small>1 day ago</small></div>
+          </div>
+          <div class="notification-item">
+            <div class="noti-icon bg-info"><i class="bi bi-shield-check"></i></div>
+            <div class="noti-content"><p><strong>Security:</strong> All systems running normally. Last backup: 2 hours ago.</p><small>2 days ago</small></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/dashboard.js"></script>
+  <script>initDashboard('admin');</script>
+</body>
+</html>
